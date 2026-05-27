@@ -1,0 +1,425 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog API Documentation</title>
+
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+<header>
+
+    <div class="header-content">
+
+        <h1>Dog API</h1>
+
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- GET ALL -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/</h2>
+        </div>
+
+        <p>Obtiene todos los perritos registrados.</p>
+
+<pre>
+{
+  "message": "Dogs retrieved successfully",
+  "total": 10,
+  "data": [
+    {
+      "id": 1,
+      "name": "Walle",
+      "breed": "Pug",
+      "age": 8
+    },
+    {
+      "id": 2,
+      "name": "Luna",
+      "breed": "Husky",
+      "age": 2
+    }
+  ]
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Solicitud realizada correctamente.
+            </li>
+
+            <li>
+                <span class="bad">400 Bad Request</span>
+                Parámetros inválidos o datos incorrectos.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                El recurso solicitado no existe.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- GET BY ID -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/1/</h2>
+        </div>
+
+        <p>Obtiene un perrito específico por ID.</p>
+
+<pre>
+{
+  "id": 1,
+  "name": "Walle",
+  "breed": "Pug",
+  "age": 8,
+  "size": "small",
+  "weight": 10.0,
+  "vaccinated": true
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Recurso encontrado correctamente.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                El perro no existe.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/search/luna/</h2>
+        </div>
+
+        <p>Búsqueda parcial por nombre.</p>
+
+<pre>
+[
+  {
+    "id": 2,
+    "name": "Luna",
+    "breed": "Husky",
+    "energy": "high"
+  }
+]
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Búsqueda realizada correctamente.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                No se encontraron coincidencias.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- BREED -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/breed/pug/</h2>
+        </div>
+
+        <p>Filtra perritos por raza.</p>
+
+<pre>
+[
+  {
+    "id": 1,
+    "name": "Walle",
+    "breed": "Pug",
+    "size": "small"
+  }
+]
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Filtro aplicado correctamente.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                No hay perros de esa raza.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- ORDERING -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/?ordering=age</h2>
+        </div>
+
+        <p>Ordena los resultados por edad.</p>
+
+<pre>
+{
+  "message": "Dogs retrieved successfully",
+  "total": 10,
+  "data": [
+    {
+      "id": 2,
+      "name": "Luna",
+      "age": 2
+    },
+    {
+      "id": 7,
+      "name": "Mia",
+      "age": 2
+    }
+  ]
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Ordenamiento aplicado correctamente.
+            </li>
+
+            <li>
+                <span class="bad">400 Bad Request</span>
+                Campo de ordenamiento inválido.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- ADOPTABLE -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method get">GET</span>
+            <h2>/api/dogs/adoptable/</h2>
+        </div>
+
+        <p>
+            Endpoint personalizado que muestra únicamente
+            perros disponibles para adopción.
+        </p>
+
+<pre>
+[
+  {
+    "name": "Luna",
+    "adopted": false
+  },
+  {
+    "name": "Bella",
+    "adopted": false
+  }
+]
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Datos obtenidos correctamente.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- POST -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method post">POST</span>
+            <h2>/api/dogs/</h2>
+        </div>
+
+        <p>Crea un nuevo perrito.</p>
+
+<h3>Request Body</h3>
+
+<pre>
+{
+  "name": "Rocky",
+  "breed": "Bulldog",
+  "age": 5,
+  "size": "medium",
+  "weight": 20.0,
+  "color": "brown",
+  "vaccinated": true,
+  "adopted": false,
+  "energy": "low",
+  "gender": "male"
+}
+</pre>
+
+<h3>Response</h3>
+
+<pre>
+{
+  "message": "Dog created successfully",
+  "data": {
+    "id": 11,
+    "name": "Rocky"
+  }
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Recurso creado correctamente.
+            </li>
+
+            <li>
+                <span class="bad">400 Bad Request</span>
+                Datos inválidos.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- PUT -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method put">PUT</span>
+            <h2>/api/dogs/1/</h2>
+        </div>
+
+        <p>Actualiza completamente un perrito.</p>
+
+<h3>Request Body</h3>
+
+<pre>
+{
+  "name": "Walle Updated",
+  "breed": "Pug",
+  "age": 9
+}
+</pre>
+
+<h3>Response</h3>
+
+<pre>
+{
+  "message": "Dog updated successfully"
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Recurso actualizado correctamente.
+            </li>
+
+            <li>
+                <span class="bad">400 Bad Request</span>
+                Datos inválidos.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                El perro no existe.
+            </li>
+        </ul>
+
+    </section>
+
+    <!-- DELETE -->
+
+    <section class="card">
+
+        <div class="top">
+            <span class="method delete">DELETE</span>
+            <h2>/api/dogs/1/</h2>
+        </div>
+
+        <p>Elimina un perrito por ID.</p>
+
+<h3>Response</h3>
+
+<pre>
+{
+  "message": "Dog deleted successfully"
+}
+</pre>
+
+        <h3>Status Codes</h3>
+
+        <ul class="status-list">
+            <li>
+                <span class="ok">200 OK</span>
+                Recurso eliminado correctamente.
+            </li>
+
+            <li>
+                <span class="notfound">404 Not Found</span>
+                El perro no existe.
+            </li>
+        </ul>
+
+    </section>
+
+</main>
+
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

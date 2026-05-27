@@ -1,0 +1,246 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef2ff;
+    color:#1e293b;
+}
+
+/* HEADER */
+
+header{
+    position:relative;
+    height:420px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url('https://idanimal.mx/images/web/adopciones/adopciones_1.png');
+
+    background-size:cover;
+    background-position:center top;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+
+    overflow:hidden;
+}
+
+.header-content{
+    width:80%;
+    max-width:900px;
+    padding:20px;
+}
+
+header h1{
+    font-size:70px;
+    margin-bottom:15px;
+    letter-spacing:2px;
+    font-weight:bold;
+    text-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+
+header p{
+    font-size:22px;
+    line-height:1.6;
+    text-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+
+/* MAIN */
+
+main{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* TOP */
+
+.top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+/* METHODS */
+
+.method{
+    color:white;
+    padding:8px 15px;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:15px;
+}
+
+/* GET */
+
+.get{
+    background:#06b6d4;
+}
+
+/* POST */
+
+.post{
+    background:#8b5cf6;
+}
+
+/* PUT */
+
+.put{
+    background:#f97316;
+}
+
+/* DELETE */
+
+.delete{
+    background:#ef4444;
+}
+
+/* TEXT */
+
+h2{
+    font-size:28px;
+    color:#0f172a;
+}
+
+h3{
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#1e293b;
+}
+
+p{
+    font-size:17px;
+    margin-bottom:15px;
+    color:#475569;
+    line-height:1.6;
+}
+
+/* CODE BLOCK */
+
+pre{
+    background:#0f172a;
+    color:#22c55e;
+    padding:25px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin-top:15px;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* STATUS CODES */
+
+.status-list{
+    list-style:none;
+    margin-top:20px;
+    padding-left:0;
+}
+
+.status-list li{
+    margin-bottom:15px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#334155;
+    flex-wrap:wrap;
+}
+
+/* 200 */
+
+.ok{
+    background:#16a34a;
+    color:white;
+    padding:6px 14px;
+    border-radius:8px;
+    min-width:140px;
+    text-align:center;
+}
+
+/* 400 */
+
+.bad{
+    background:#f59e0b;
+    color:white;
+    padding:6px 14px;
+    border-radius:8px;
+    min-width:140px;
+    text-align:center;
+}
+
+/* 404 */
+
+.notfound{
+    background:#dc2626;
+    color:white;
+    padding:6px 14px;
+    border-radius:8px;
+    min-width:140px;
+    text-align:center;
+}
+
+/* SCROLL */
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    header{
+        height:320px;
+    }
+
+    header h1{
+        font-size:45px;
+    }
+
+    header p{
+        font-size:18px;
+    }
+
+    h2{
+        font-size:22px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    pre{
+        font-size:12px;
+    }
+
+    .status-list li{
+        align-items:flex-start;
+    }
+
+}
